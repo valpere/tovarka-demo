@@ -144,10 +144,15 @@
   }
   $('order-form').addEventListener('change', () => { if (config) $('total').textContent = money(totalPrice().price_uah); });
   $('phone').addEventListener('input', event => {
-    let digits = event.target.value.replace(/\D/g, '');
+    const raw = event.target.value;
+    let digits = raw.replace(/\D/g, '');
+    // Keep an unfinished country prefix while typing, rather than inserting a second +380.
+    if (!digits) { event.target.value = raw.includes('+') ? '+' : ''; event.target.setCustomValidity(''); return; }
+    if ((raw.startsWith('+') || digits.startsWith('3')) && digits.length <= 3 && '380'.startsWith(digits)) {
+      event.target.value = `+${digits}`; event.target.setCustomValidity(''); return;
+    }
     if (digits.startsWith('380')) digits = digits.slice(3);
     else if (digits.startsWith('0')) digits = digits.slice(1);
-    else if (digits === '38' || digits === '3') digits = '';
     digits = digits.slice(0, 9);
     event.target.value = '+380' + (digits.length ? ` (${digits.slice(0, 2)}` : '') + (digits.length > 2 ? ') ' : '') + digits.slice(2, 5) + (digits.length > 5 ? `-${digits.slice(5, 7)}` : '') + (digits.length > 7 ? `-${digits.slice(7, 9)}` : '');
     event.target.setCustomValidity('');
