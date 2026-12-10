@@ -63,9 +63,16 @@
   }
   if (document.body.dataset.page === 'thankyou') {
     const order = storage.get('tlf_order');
-    $('thanks-title').textContent = order?.order_id ? 'Заявку отримано. Дякуємо!' : 'Підтвердженої заявки поки немає';
-    if (order?.demo === false) document.querySelector('.demo-banner').hidden = true;
-    $('thanks-detail').textContent = order?.order_id ? (order.demo === false ? `Номер вашого замовлення: ${order.order_id}.` : `Номер вашої тестової заявки: ${order.order_id}. Оплата не здійснювалася.`) : 'Поверніться до форми, щоб залишити заявку.';
+    fetch('offer.config.json').then(r => { if (!r.ok) throw new Error('config'); return r.json(); }).then(c => {
+      document.querySelector('.demo-banner').hidden = !c.demo;
+      document.querySelector('.demo-banner').textContent = c.demo_banner || '';
+      $('thanks-title').textContent = order?.order_id ? c.thankyou_title : 'Підтвердженої заявки поки немає';
+      const template = c.demo ? c.demo_confirmation_text : c.confirmation_text;
+      $('thanks-detail').textContent = order?.order_id ? template.replace('{{order_id}}', order.order_id) : 'Поверніться до форми, щоб залишити заявку.';
+    }).catch(() => {
+      $('thanks-title').textContent = order?.order_id ? 'Заявку отримано' : 'Підтвердженої заявки поки немає';
+      $('thanks-detail').textContent = order?.order_id ? order.order_id : 'Поверніться до форми.';
+    });
     return; // Never fire Lead from the thank-you page.
   }
   const attribution = captureAttribution();
@@ -151,11 +158,11 @@
   $('order-form').addEventListener('submit', async event => {
     event.preventDefault();
     if (busy || !config) return;
-    if (config.preview_only) { $('form-status').textContent = 'Це демонстрація форми. Заявка не надсилається та оплата не здійснюється.'; return; }
     let payload = storage.get(pendingKey);
     if (!payload) {
       const phone = normalizePhone($('phone').value);
       if (!phone) { $('phone').setCustomValidity('Введіть повний номер +380 і 9 цифр'); $('phone').reportValidity(); return; }
+    if (config.preview_only) { $('form-status').textContent = 'Це демонстрація форми. Заявка не надсилається та оплата не здійснюється.'; return; }
       refreshTrackerCookies();
       payload = {event_id: uuid(), offer_id: config.offer_id, ...totalPrice(), customer: {name: $('name').value.trim(), phone, comment: $('comment').value.trim()}, attribution, antispam: {website: $('contact-check').value, elapsed_ms: Math.round(performance.now() - started)}};
       if (payload.antispam.elapsed_ms < 1500) { $('form-status').textContent = 'Зачекайте мить і повторіть надсилання.'; return; }
