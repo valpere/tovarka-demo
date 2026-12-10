@@ -153,7 +153,7 @@
     }
     if (digits.startsWith('380')) digits = digits.slice(3);
     else if (digits.startsWith('0')) digits = digits.slice(1);
-    digits = digits.slice(0, 9);
+    if (digits.length > 9) { event.target.setCustomValidity('У номері має бути рівно 12 цифр: 380 і 9 цифр номера'); return; }
     event.target.value = '+380' + (digits.length ? ` (${digits.slice(0, 2)}` : '') + (digits.length > 2 ? ') ' : '') + digits.slice(2, 5) + (digits.length > 5 ? `-${digits.slice(5, 7)}` : '') + (digits.length > 7 ? `-${digits.slice(7, 9)}` : '');
     event.target.setCustomValidity('');
   });
