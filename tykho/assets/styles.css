@@ -74,3 +74,6 @@ h1{font-size:clamp(2.8rem,5vw,4.8rem)}
   [data-style="cozy"] .gallery{gap:14px}
   [data-style="catalog"] .hero-visual{padding:8px}
 }
+@media(min-width:1001px){
+  [data-style] .hero-visual img{height:clamp(300px,calc(100svh - 350px),500px);aspect-ratio:auto;object-fit:contain}
+}
