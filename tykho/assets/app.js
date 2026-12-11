@@ -89,7 +89,7 @@
   function render(c) {
     document.querySelectorAll('[data-text]').forEach(el => { el.textContent = c[el.dataset.text] || ''; });
     document.title = `${c.product_name} — ${c.brand}`;
-    $('privacy').textContent = c.privacy;
+    $('privacy').textContent = c.preview_only ? 'Використовуйте тестові дані. Ця демонстраційна форма не надсилає введене ім’я й телефон і не приймає оплату.' : c.privacy;
     $('contact').textContent = [c.contact.label, c.contact.phone, c.contact.email].filter(Boolean).join(' · ');
     $('hero-price').textContent = money(c.variants[0].price_uah);
     $('old-price').textContent = money(c.old_price_uah); $('old-price').hidden = !(c.old_price_uah > c.variants[0].price_uah);
