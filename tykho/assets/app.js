@@ -192,7 +192,7 @@
         throw new Error(messages[result.error] || 'Заявку не підтверджено. Повторіть надсилання пізніше.');
       }
       storage.set('tlf_order', {...result, demo: config.demo}); trackLead(payload); storage.remove(pendingKey);
-      location.assign('thankyou.html');
+      location.assign(window.tlfStyleUrl ? window.tlfStyleUrl('thankyou.html') : 'thankyou.html');
     } catch (error) {
       $('form-status').textContent = error.name === 'AbortError' || error instanceof TypeError ? 'Зв’язок перервався. Повторіть надсилання — номер заявки збережено.' : error.message;
     } finally {
