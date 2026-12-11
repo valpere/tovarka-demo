@@ -3,31 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Легкий товарний лендінг: кемпінговий ліхтар ТИХО. Демонстраційна сторінка.">
-  <meta name="theme-color" content="#183f35">
-  <title>ТИХО — світло для тихих вечорів</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="assets/fonts/onest-uk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/app.css">
-  <script defer src="assets/app.js"></script>
-<!-- TLF_PIXEL_BEGIN -->
-
-<!-- TLF_PIXEL_END -->
+  <meta name="description" content="Демонстраційні товарні лендінги Tovarka. Перегляньте дизайн і спробуйте форму перед адаптацією під власний товар.">
+  <meta name="theme-color" content="#f4f6f1">
+  <title>Демолендінги — Tovarka</title>
+  <link rel="icon" href="tykho/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="catalog.css">
 </head>
 <body>
-  <div class="demo-banner" data-text="demo_banner">Демонстраційний магазин · без оплати та доставки</div>
-  <header class="header wrap"><a class="brand" href="#" data-text="brand">ТИХО / outdoor</a><nav aria-label="Основна навігація"><a href="#details">Про ліхтар</a><a href="#delivery">Доставка</a><a class="nav-cta" href="#order">Обрати комплект</a></nav></header>
-  <main>
-    <section class="hero wrap">
-      <div class="hero-copy"><p class="eyebrow" data-text="eyebrow">МАЛЕНЬКІ РЕЧІ. ВЕЛИКИЙ ЗАТИШОК.</p><h1 data-text="title">Світло. Де б ви не були.</h1><p class="intro" data-text="subtitle"></p><div class="price-line"><strong id="hero-price">990 грн</strong><del id="old-price">1290 грн</del><span class="price-tag" data-text="price_badge">Демоофер</span></div><a class="button" href="#order" data-text="hero_cta">Знайти своє світло</a><p class="fine" data-text="hero_note">Легкий формат · теплий настрій · завжди поруч</p><p id="campaign" hidden></p></div>
-      <figure class="hero-visual"><div class="visual-topline"><span data-text="badge"></span><span data-text="visual_category"></span></div><img id="hero-image" src="assets/lamp-forest.webp" alt="Ілюстрація кемпінгового ліхтаря" width="900" height="1000" fetchpriority="high"><figcaption class="visual-caption" data-text="illustration_caption"></figcaption></figure>
+  <header class="masthead wrap">
+    <a class="brand" href="./" aria-label="Tovarka — головна">tovarka<span aria-hidden="true">↗</span></a>
+    <span>Каталог демолендінгів</span>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Товарні лендінги</p>
+      <h1 id="page-title">Подивіться,<br>як працює ваш<br>майбутній лендінг.</h1>
+      <p class="intro-text">Відкрийте приклад на телефоні чи комп’ютері. Спробуйте вибір товару та форму — і визначте, що підійде вашій пропозиції.</p>
     </section>
-    <div class="product-strip wrap"><p data-text="use_context"></p><a href="#details">Познайомитися ближче</a></div>
-    <section class="wrap section" id="details"><div class="details-grid"><div class="section-heading"><p class="eyebrow" data-text="details_kicker"></p><h2 data-text="details_title">Великий настрій<br>у маленькому форматі.</h2></div><div id="features" class="features"></div></div><div class="gallery" id="gallery"></div><dl id="specs" class="specs"></dl></section>
-    <section class="order-section" id="order"><div class="wrap order-grid"><div><p class="eyebrow" data-text="order_kicker"></p><h2 data-text="order_title">Оберіть світло.<br>Решта — за вами.</h2><p data-text="order_intro">Демонстрація форми замовлення. Дані потрапляють у тестовий журнал та підключену CRM.</p><div class="order-note" data-text="order_note">Це багаторазовий каркас товарного лендінгу. Для перевірки введіть тестове ім’я й телефон.</div></div><form id="order-form"><fieldset><legend>Ваш комплект</legend><div id="variants"></div></fieldset><div id="upsells"></div><label for="qty">Кількість комплектів</label><input id="qty" name="qty" type="number" min="1" max="10" value="1" required><label for="name">Ім’я</label><input id="name" name="name" autocomplete="given-name" minlength="2" maxlength="100" placeholder="Як до вас звертатися?" required><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 (XX) XXX-XX-XX" required aria-describedby="phone-hint"><span class="fine" id="phone-hint">Український номер у форматі +380</span><label for="comment">Коментар <span class="optional">необов’язково</span></label><textarea id="comment" name="comment" maxlength="500" rows="2" placeholder="Побажання до замовлення"></textarea><div class="hp" aria-hidden="true"><label for="contact-check">Залиште це поле порожнім</label><input id="contact-check" name="contact_check" tabindex="-1" autocomplete="off"></div><div class="total"><span>Разом</span><strong id="total">990 грн</strong></div><p id="form-status" role="status" aria-live="polite"></p><button class="button" type="submit" id="submit" disabled data-text="cta">Залишити тестову заявку</button><p class="fine" id="privacy"></p></form></div></section>
-    <section class="wrap section"><p class="eyebrow" data-text="reviews_kicker"></p><h2 data-text="reviews_title"></h2><div id="reviews" class="reviews"></div></section>
-    <section class="wrap section delivery" id="delivery"><div><p class="eyebrow" data-text="delivery_kicker"></p><h2 data-text="delivery_title">Прості умови.<br>Зрозумілий сервіс.</h2></div><div><h3>Доставка</h3><p data-text="delivery"></p><h3>Оплата та повернення</h3><p data-text="payment"></p></div></section>
+    <section aria-labelledby="demos-title" class="collection">
+      <div class="section-heading"><h2 id="demos-title">Доступні демо</h2><span>01</span></div>
+      <article class="demo-card">
+        <a class="demo-visual" href="tykho/" aria-label="Відкрити демо ТИХО">
+          <img src="tykho/assets/lamp-forest.webp" width="900" height="1000" alt="Авторська ілюстрація портативної лампи ТИХО у зеленому кольорі">
+          <span class="visual-caption">Світло. Де б ви не були.</span>
+          <span class="visual-arrow" aria-hidden="true">↗</span>
+        </a>
+        <div class="demo-details">
+          <p class="eyebrow">01 / Портативна лампа</p>
+          <h3>ТИХО</h3>
+          <p class="description">Великий товар на першому екрані, спокійні кольори й короткий шлях до вибору комплектації.</p>
+          <dl>
+            <div><dt>Побудова</dt><dd>Фото товару та кнопка до форми</dd></div>
+            <div><dt>Що можна спробувати</dt><dd>Колір, кількість, доповнення й розрахунок суми</dd></div>
+            <div><dt>Матеріали для адаптації</dt><dd>Фото товару, ціни, характеристики й умови доставки</dd></div>
+          </dl>
+          <a class="button" href="tykho/">Відкрити демо <span aria-hidden="true">↗</span></a>
+          <p class="note">Демонстраційний товар. Форма не надсилає заявок.</p>
+        </div>
+      </article>
+    </section>
+    <section class="next-step" aria-labelledby="next-title">
+      <h2 id="next-title">А далі — ваш товар.</h2>
+      <p>Оберіть приклад для обговорення. Після погодження обсягу та оплати адаптуємо фото, тексти й оформлення під вашу пропозицію.</p>
+    </section>
   </main>
-  <footer class="wrap footer"><a class="brand" href="#" data-text="brand"></a><p id="contact"></p><p data-text="footer_tagline">Трохи світла для ваших історій.</p></footer>
-  <noscript><p class="wrap">Для вибору комплекту й надсилання заявки увімкніть JavaScript.</p></noscript>
+  <footer class="wrap footer"><span>Tovarka Landing Factory</span><span>Власні демонстраційні матеріали</span></footer>
 </body>
 </html>
