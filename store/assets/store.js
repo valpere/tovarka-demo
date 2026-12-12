@@ -2,17 +2,18 @@
 (() => {
   'use strict';
   const buttons = document.querySelectorAll('[data-category]');
+  const cards = document.querySelectorAll('[data-product-category]');
   function filter(value, updateUrl) {
     const category = ['light', 'drinkware'].includes(value) ? value : 'all';
     let count = 0;
-    document.querySelectorAll('[data-product-category]').forEach(card => {
+    cards.forEach(card => {
       const visible = category === 'all' || card.dataset.productCategory === category;
       card.hidden = !visible;
       if (visible) count++;
     });
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
     const status = document.getElementById('catalog-count');
-    if (status) status.textContent = `Показано: ${count} з 4`;
+    if (status) status.textContent = `Показано: ${count} з ${cards.length}`;
     if (updateUrl) {
       const url = new URL(location.href);
       if (category === 'all') url.searchParams.delete('category');
