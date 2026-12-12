@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Демонстраційна сторінка контактів магазину ТИХО."><meta name="theme-color" content="#f8f4f2">
+  <title>Контакти — ТИХО / демомагазин</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script src="assets/styles.js"></script>
+  <link rel="stylesheet" href="assets/app.css"><link rel="stylesheet" href="assets/styles.css"><link rel="stylesheet" href="assets/store.css">
+  <script defer src="assets/store.js"></script>
+</head>
+<body class="store-page">
+  <a class="skip-link" href="#main">До основного вмісту</a>
+  <aside class="style-toolbar" aria-label="Вибір оформлення демо">
+    <div class="wrap style-toolbar-inner"><a href="../">← Усі демо</a>
+      <fieldset class="style-options"><legend>Оформлення</legend>
+        <button type="button" data-choose-style="cozy" aria-pressed="true"><span class="style-dot" aria-hidden="true"></span>Затишок</button>
+        <button type="button" data-choose-style="night" aria-pressed="false"><span class="style-dot" aria-hidden="true"></span>Ніч</button>
+        <button type="button" data-choose-style="catalog" aria-pressed="false"><span class="style-dot" aria-hidden="true"></span>Каталог</button>
+      </fieldset>
+    </div>
+    <p class="wrap style-context">Ті самі товари й сторінки — три варіанти оформлення.</p>
+  </aside>
+  <div class="demo-banner">Демонстраційний магазин · товари не продаються, заявки не надсилаються</div>
+  <header class="wrap shop-header"><a class="brand" href="index.html" data-style-link="index.html">ТИХО <span>/ речі поруч</span></a><nav aria-label="Навігація магазину"><a href="index.html" data-style-link="index.html" >Каталог</a><a href="delivery.html" data-style-link="delivery.html" >Доставка й повернення</a><a href="contacts.html" data-style-link="contacts.html" aria-current="page">Контакти</a></nav></header>
+  <main id="main" class="wrap"><section class="page-intro"><p class="eyebrow">Зв’язок із магазином</p><h1>Залишаймося<br>на зв’язку.</h1><p class="muted">Демонстрація сторінки контактів із формою звернення.</p></section>
+      <section class="contact-layout"><div><h2>Про цей магазин</h2><p>ТИХО — вигаданий магазин для показу дизайну й навігації. Реальних продажів і служби підтримки тут немає.</p><p class="muted">Щоб обговорити такий сайт для вашого бізнесу, зверніться до фахівця, який надіслав вам це демо.</p><p><a href="index.html" data-style-link="index.html" class="text-link">Повернутися до каталогу →</a></p></div><form data-preview-form data-price="0">
+      <p class="eyebrow">Демонстраційна форма</p><h2>Спробуйте звернення</h2>
+      <p class="muted">Використовуйте тестові дані. Ім’я й телефон не надсилаються.</p>
+
+      <label for="name">Ім’я</label><input id="name" name="name" autocomplete="given-name" minlength="2" maxlength="100" required>
+      <label for="phone">Телефон</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380671234567" aria-describedby="phone-hint" required>
+      <p class="fine" id="phone-hint">+380 і 9 цифр або український номер із початковим 0.</p>
+      <label for="comment">Коментар (необов’язково)</label><textarea id="comment" name="comment" maxlength="500" rows="3"></textarea>
+      <p role="status" aria-live="polite" class="form-status"></p>
+      <button class="button" type="submit" disabled>Перевірити демоформу</button>
+    </form></section></main>
+  <footer class="wrap shop-footer"><div><a class="brand" href="index.html" data-style-link="index.html">ТИХО</a><p>Демонстрація багатосторінкового магазину.<br>Власні тексти та ілюстрації.</p></div><nav aria-label="Навігація у підвалі"><a href="index.html" data-style-link="index.html" >Каталог</a><a href="delivery.html" data-style-link="delivery.html" >Доставка й повернення</a><a href="contacts.html" data-style-link="contacts.html" aria-current="page">Контакти</a></nav><a href="../">Повернутися до вітрини Tovarka ↗</a></footer>
+  <noscript><p class="wrap">Каталог і сторінки доступні без JavaScript. Для перемикання стилів, фільтрації та перевірки демоформи увімкніть JavaScript.</p></noscript>
+</body>
+</html>

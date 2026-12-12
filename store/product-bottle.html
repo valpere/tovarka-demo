@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Улюблений напій поруч у дорозі, на прогулянці та за робочим столом."><meta name="theme-color" content="#f8f4f2">
+  <title>Термопляшка ТЕПЛО — ТИХО / демомагазин</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script src="assets/styles.js"></script>
+  <link rel="stylesheet" href="assets/app.css"><link rel="stylesheet" href="assets/styles.css"><link rel="stylesheet" href="assets/store.css">
+  <script defer src="assets/store.js"></script>
+</head>
+<body class="store-page">
+  <a class="skip-link" href="#main">До основного вмісту</a>
+  <aside class="style-toolbar" aria-label="Вибір оформлення демо">
+    <div class="wrap style-toolbar-inner"><a href="../">← Усі демо</a>
+      <fieldset class="style-options"><legend>Оформлення</legend>
+        <button type="button" data-choose-style="cozy" aria-pressed="true"><span class="style-dot" aria-hidden="true"></span>Затишок</button>
+        <button type="button" data-choose-style="night" aria-pressed="false"><span class="style-dot" aria-hidden="true"></span>Ніч</button>
+        <button type="button" data-choose-style="catalog" aria-pressed="false"><span class="style-dot" aria-hidden="true"></span>Каталог</button>
+      </fieldset>
+    </div>
+    <p class="wrap style-context">Ті самі товари й сторінки — три варіанти оформлення.</p>
+  </aside>
+  <div class="demo-banner">Демонстраційний магазин · товари не продаються, заявки не надсилаються</div>
+  <header class="wrap shop-header"><a class="brand" href="index.html" data-style-link="index.html">ТИХО <span>/ речі поруч</span></a><nav aria-label="Навігація магазину"><a href="index.html" data-style-link="index.html" >Каталог</a><a href="delivery.html" data-style-link="delivery.html" >Доставка й повернення</a><a href="contacts.html" data-style-link="contacts.html" >Контакти</a></nav></header>
+  <main id="main" class="wrap"><nav class="breadcrumbs" aria-label="Шлях сторінки"><a href="index.html" data-style-link="index.html" >Каталог</a><span aria-hidden="true">/</span><span>Термопляшка ТЕПЛО</span></nav>
+      <section class="shop-product"><figure class="shop-product-visual"><img src="assets/bottle.svg" alt="Авторська ілюстрація світлої термопляшки з темною кришкою" width="900" height="1000" fetchpriority="high"><figcaption>Авторська ілюстрація · демонстраційний товар</figcaption></figure>
+      <div class="shop-product-copy"><p class="eyebrow">Напій із собою</p><h1>Термопляшка ТЕПЛО</h1><p class="product-summary muted">Улюблений напій поруч у дорозі, на прогулянці та за робочим столом.</p>
+      <p class="product-price">790 грн</p><a href="#order" class="button">Спробувати замовлення</a><p class="fine">Демонстраційна ціна. Товар не продається.</p>
+      <p><a href="delivery.html" data-style-link="delivery.html" >Доставка й повернення →</a></p></div></section>
+      <section class="product-details"><div><p class="eyebrow">Ближче до речей</p><h2>Простий формат.<br>Зрозумілі деталі.</h2><ul class="product-features"><li>Кришка з петлею</li><li>Лаконічна форма</li><li>Для щоденних маршрутів</li></ul><p class="muted">Характеристики цього вигаданого товару показують, як виглядатиме інформація у вашому магазині.</p></div><dl class="specs"><div><dt>Тип</dt><dd>Термопляшка</dd></div><div><dt>Колір</dt><dd>Пісочний</dd></div><div><dt>Комплект</dt><dd>Пляшка та кришка</dd></div></dl></section>
+      <section id="order" class="store-order"><div><p class="eyebrow">Термопляшка ТЕПЛО</p><h2>Оберіть кількість.<br>Перевірте суму.</h2><p class="muted">Форма працює в демонстраційному режимі. Спробуйте ввести тестове ім’я й телефон та змінити кількість.</p><p class="muted">Заявка не надсилається, оплата не приймається.</p></div><form data-preview-form data-price="790">
+      <p class="eyebrow">Демонстраційна форма</p><h2>Спробуйте замовлення</h2>
+      <p class="muted">Використовуйте тестові дані. Ім’я й телефон не надсилаються.</p>
+      <label for="qty">Кількість</label><input id="qty" name="qty" type="number" value="1" min="1" max="10" required>
+        <div class="total"><span>Разом</span><strong data-total>790 грн</strong></div>
+      <label for="name">Ім’я</label><input id="name" name="name" autocomplete="given-name" minlength="2" maxlength="100" required>
+      <label for="phone">Телефон</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380671234567" aria-describedby="phone-hint" required>
+      <p class="fine" id="phone-hint">+380 і 9 цифр або український номер із початковим 0.</p>
+      <label for="comment">Коментар (необов’язково)</label><textarea id="comment" name="comment" maxlength="500" rows="3"></textarea>
+      <p role="status" aria-live="polite" class="form-status"></p>
+      <button class="button" type="submit" disabled>Перевірити демоформу</button>
+    </form></section>
+      <section class="related"><h2>Ще з колекції</h2><div class="related-links"><a href="product-lamp.html" data-style-link="product-lamp.html" >Ліхтар ТИХО</a><a href="product-headlamp.html" data-style-link="product-headlamp.html" >Налобний ліхтар ПРОМІНЬ</a><a href="product-mug.html" data-style-link="product-mug.html" >Термочашка ПАУЗА</a></div></section></main>
+  <footer class="wrap shop-footer"><div><a class="brand" href="index.html" data-style-link="index.html">ТИХО</a><p>Демонстрація багатосторінкового магазину.<br>Власні тексти та ілюстрації.</p></div><nav aria-label="Навігація у підвалі"><a href="index.html" data-style-link="index.html" >Каталог</a><a href="delivery.html" data-style-link="delivery.html" >Доставка й повернення</a><a href="contacts.html" data-style-link="contacts.html" >Контакти</a></nav><a href="../">Повернутися до вітрини Tovarka ↗</a></footer>
+  <noscript><p class="wrap">Каталог і сторінки доступні без JavaScript. Для перемикання стилів, фільтрації та перевірки демоформи увімкніть JavaScript.</p></noscript>
+</body>
+</html>
